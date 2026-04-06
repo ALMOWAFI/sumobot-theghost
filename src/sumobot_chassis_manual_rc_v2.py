@@ -40,18 +40,18 @@ class ChassisParams:
     motor_axle_offset: float = 18.0
     motor_strap_slot_width: float = 4.0
     motor_strap_slot_depth: float = 18.0
-    wheel_window_length: float = 70.0
+    wheel_window_length: float = 74.0
     wheel_window_height: float = 68.0
-    wheel_window_width: float = 24.0
-    motor_axle_hole_diameter: float = 10.0
+    wheel_window_width: float = 30.0
+    motor_axle_hole_diameter: float = 12.0
 
-    ir_sensor_x: float = 25.0
+    ir_sensor_x: float = 68.0
     ir_sensor_y: float = 55.0
     ir_sensor_length: float = 12.0
     ir_sensor_width: float = 22.0
     ir_screw_offset: float = 10.0
 
-    battery_x: float = 12.0
+    battery_x: float = -45.0
     battery_length: float = 70.0
     battery_width: float = 40.0
     battery_height: float = 20.0
@@ -66,8 +66,8 @@ class ChassisParams:
     battery_side_relief_width: float = 12.0
     battery_side_relief_height: float = 10.0
 
-    esp32_x: float = -46.0
-    esp32_y: float = 40.0
+    esp32_x: float = 32.0
+    esp32_y: float = 45.0
     esp32_length: float = 55.0
     esp32_width: float = 28.0
     esp32_height: float = 15.0
@@ -76,8 +76,8 @@ class ChassisParams:
     esp32_end_tab_width: float = 8.0
     esp32_end_tab_height: float = 6.0
 
-    buck_x: float = -42.0
-    buck_y: float = -40.0
+    buck_x: float = 32.0
+    buck_y: float = -45.0
     buck_length: float = 45.0
     buck_width: float = 22.0
     buck_height: float = 15.0
@@ -239,15 +239,16 @@ def build_chassis(params: ChassisParams):
     motor_pocket_width = (
         params.motor_width + 2 * params.motor_clearance + params.motor_guide_thickness
     )
-    motor_y = half_width - params.wall_thickness - params.motor_width / 2 - 15.0
-    motor_pocket_center_y = half_width - params.wall_thickness - motor_pocket_width / 2 - 15.0
+    motor_y = half_width - params.wall_thickness - params.motor_width / 2 - 25.0
+    motor_pocket_center_y = half_width - params.wall_thickness - motor_pocket_width / 2 - 25.0
     inner_guide_y = (
         half_width
         - params.wall_thickness
         - motor_pocket_width
         + params.motor_guide_thickness / 2
-        - 15.0
+        - 25.0
     )
+
     motor_axle_z = floor_top_z + params.motor_shaft_center_from_floor
     front_sensor_wire_x = params.qtr_x - params.qtr_mount_depth / 2 - 9.0
     battery_rail_center_y = (
@@ -454,7 +455,7 @@ def build_chassis(params: ChassisParams):
                 params.wheel_window_width,
                 params.wheel_window_height,
                 params.motor_mount_x - params.motor_axle_offset,
-                direction * (half_width - 12.0),
+                direction * (half_width - 15.0),
                 motor_axle_z,
             )
         )
